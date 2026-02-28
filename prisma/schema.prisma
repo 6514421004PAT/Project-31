@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  // ใส่ URL ตรงๆ เพื่อแก้ปัญหา Environment variable not found
+  url      = "mysql://root:@localhost:3307/demo_order_04"
+}
+
+model stocks {
+  id    Int     @id @default(autoincrement())
+  name  String
+  price Decimal @db.Decimal(10, 2)
+  qty   Int
+}
+
+model orders {
+  id          Int      @id @default(autoincrement())
+  menu_name   String   @db.VarChar(255)
+  price       Decimal  @db.Decimal(10, 2)
+  quantity    Int
+  total_price Decimal  @db.Decimal(10, 2)
+  created_at  DateTime @default(now()) @db.Timestamp(0)
+}
